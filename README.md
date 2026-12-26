@@ -2,9 +2,9 @@
 
 > **One open-source, self-hostable platform that helps small & medium factories move from fragmented spreadsheets and reactive breakdowns to explainable, closed-loop operations.**
 
-| Status | Live Demo | API Docs | License |
+| Status | Live Demo | Health Check | License |
 | --- | --- | --- | --- |
-| Portfolio MVP (Verified) | _Add your Vercel URL here after deploying_ | _Add `<render-url>/docs`_ | [MIT](LICENSE) |
+| Live Production MVP (Verified) | [plantpulse-zeta.vercel.app](https://plantpulse-zeta.vercel.app) | [`/api/health`](https://plantpulse-zeta.vercel.app/api/health) | [MIT](LICENSE) |
 
 > **Honesty & Transparency Notice**
 > - **Not an invention claim:** OEE monitoring, CMMS, MES, energy analytics, MQTT/OPC UA, and anomaly detection already exist in enterprise products (Siemens Opcenter, IBM Maximo, PTC ThingWorx, Microsoft Fabric/Azure IoT Ops) and open-source tools (ERPNext, ThingsBoard, Node-RED, Grafana, Atlas CMMS). PlantPulse focuses strictly on **affordable, single-stack integration for brownfield MSMEs**.
