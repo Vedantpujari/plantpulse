@@ -1,0 +1,32 @@
+# Render Blueprint — Free/Starter Hosting for PlantPulse Backend + PostgreSQL 16
+# Replace CORS_ORIGINS with your actual Vercel/Netlify frontend URL after deploying UI.
+
+databases:
+  - name: plantpulse-db
+    databaseName: plantpulse
+    user: plantpulse
+    plan: free
+
+services:
+  - type: web
+    name: plantpulse-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && pip install "psycopg[binary]>=3.2.0"
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: plantpulse-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AUTO_SEED_SIMULATED
+        value: "true"
+      - key: DISABLE_DEMO_RESET
+        value: "true"
+      - key: CORS_ORIGINS
+        value: https://your-plantpulse-app.vercel.app
+      - key: ENERGY_TARIFF_INR_PER_KWH
+        value: "8.5"

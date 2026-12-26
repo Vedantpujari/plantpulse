@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: plantpulse
+      POSTGRES_USER: plantpulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-plantpulse_dev_change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/postgres_views.sql:/docker-entrypoint-initdb.d/02_views.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U plantpulse -d plantpulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://plantpulse:${POSTGRES_PASSWORD:-plantpulse_dev_change_me}@db:5432/plantpulse
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-before-deploying-32chars-min}
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080
+      AUTO_SEED_SIMULATED: ${AUTO_SEED_SIMULATED:-true}
+      ENERGY_TARIFF_INR_PER_KWH: ${ENERGY_TARIFF_INR_PER_KWH:-8.5}
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:

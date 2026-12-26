@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --in-outer: #141418;
+  --in-shell: #050507;
+  --in-card: #0e0e12;
+  --in-card-2: #14141a;
+  --in-border: rgba(255, 255, 255, 0.08);
+  --in-border-strong: rgba(255, 255, 255, 0.14);
+  --in-text: #f5f5f7;
+  --in-text-2: #9b9ba8;
+  --in-text-muted: #6c6c79;
+  --in-violet: #7b5cff;
+  --in-violet-soft: #a18cff;
+  --in-lime: #94eb36;
+  --in-coral: #e34a27;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background: radial-gradient(circle at 50% 0%, #1d1b28 0%, #111115 48%, #0b0b0e 100%);
+    background-attachment: fixed;
+    color: var(--in-text);
+  }
+
+  * {
+    border-color: var(--in-border);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Insighta dark rounded shell */
+.insight-shell {
+  background: var(--in-shell);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 32px 90px -24px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+.insight-card {
+  background: linear-gradient(180deg, rgba(20, 20, 26, 0.92) 0%, rgba(12, 12, 16, 0.96) 100%);
+  border: 1px solid var(--in-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.insight-card-hover:hover {
+  border-color: rgba(161, 140, 255, 0.32);
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 38px -18px rgba(123, 92, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.insight-purple-btn {
+  background: linear-gradient(135deg, #987eff 0%, #6d47f5 100%);
+  color: #ffffff;
+  box-shadow:
+    0 8px 24px -8px rgba(123, 92, 255, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.insight-purple-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.insight-purple-hero {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.24) 0%, transparent 32%),
+    radial-gradient(circle at 12% 92%, rgba(183, 163, 255, 0.45) 0%, transparent 45%),
+    linear-gradient(135deg, #9272ff 0%, #6d3ff5 52%, #9a80ff 100%);
+  box-shadow:
+    0 18px 44px -18px rgba(111, 70, 245, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* Hatched dark cell matching reference heatmap */
+.heatmap-hatched {
+  background-color: #16161d;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Subtle chart grid backdrop matching Active Users card */
+.chart-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes insightIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-insight-in {
+  animation: insightIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes insightShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #111116 25%, #1d1b29 50%, #111116 75%);
+  background-size: 200% 100%;
+  animation: insightShimmer 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-insight-in,
+  .skeleton-shimmer {
+    animation: none;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: #272733;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6d47f5;
+}
+
+/* Seamless dark-obsidian harmony across all secondary PlantPulse pages */
+.in-pages .bg-\[\#121820\],
+.in-pages .bg-\[\#161e28\],
+.in-pages .bg-\[\#0e1319\] {
+  background: linear-gradient(180deg, rgba(20, 20, 26, 0.92), rgba(12, 12, 16, 0.96));
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.in-pages .bg-\[\#18202b\],
+.in-pages .bg-\[\#0b0f14\] {
+  background: #14141b;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.in-pages .border-\[\#24303f\],
+.in-pages .border-\[\#334356\],
+.in-pages .divide-\[\#1d2735\] > * + * {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.in-pages .text-\[\#eef2f6\] {
+  color: #f5f5f7;
+}
+.in-pages .text-\[\#9aa7b8\] {
+  color: #9b9ba8;
+}
+.in-pages .text-\[\#6e7d91\] {
+  color: #6c6c79;
+}
+.in-pages .text-teal-300,
+.in-pages .text-teal-400 {
+  color: #b4a2ff;
+}
+.in-pages .bg-teal-600 {
+  background: linear-gradient(135deg, #987eff, #6d47f5);
+  color: #ffffff;
+}
+.in-pages .hover\:bg-teal-500:hover {
+  filter: brightness(1.08);
+}
+.in-pages .bg-teal-500\/10,
+.in-pages .bg-teal-500\/12,
+.in-pages .bg-teal-500\/5 {
+  background-color: rgba(123, 92, 255, 0.14);
+}
+.in-pages .border-teal-500\/30,
+.in-pages .border-teal-500\/40,
+.in-pages .border-teal-500\/20 {
+  border-color: rgba(161, 140, 255, 0.32);
+}
+.in-pages .text-emerald-300,
+.in-pages .text-emerald-400 {
+  color: #94eb36;
+}
+.in-pages .text-red-300,
+.in-pages .text-red-400 {
+  color: #ff7a5c;
+}
+.in-pages .text-amber-300,
+.in-pages .text-amber-400 {
+  color: #d8c28c;
+}
+.in-pages .text-sky-300,
+.in-pages .text-sky-400 {
+  color: #b4a2ff;
+}
